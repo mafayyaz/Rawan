@@ -1,0 +1,6 @@
+{
+  "name": "Rawan",
+  "description": "Rawan — Arabic & Persian Web Typography and Smart RTL Chrome Extension",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

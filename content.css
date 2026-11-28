@@ -1,0 +1,4 @@
+/* Rawan base content stylesheet — web fonts are loaded lazily only on user-enabled sites */
+.rtl-vazir-active-font {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+}

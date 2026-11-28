@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Rawan</title>
+  <style>
+    /* Persian fonts (OFL, GitHub via jsDelivr) */
+    @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
+
+    /* Arabic fonts (served from jsDelivr / Fontsource) */
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/cairo@5.3.0/index.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/400.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/500.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/600.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/700.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/400.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/500.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/700.css');
+    @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/800.css');
+
+    @font-face {
+      font-family: 'Estedad';
+      src: url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@8.5/fonts/Estedad%5Bwght%5D.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'AradVF';
+      src: url('https://cdn.jsdelivr.net/gh/MohamadDarvishi/Arad@2.5.1/Fonts/Main_Fonts/AradVF.woff2') format('woff2');
+      font-weight: 100 1000;
+      font-display: swap;
+    }
+
+    body {
+      width: 332px;
+      margin: 0;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+      background-color: #fcfcfc;
+      color: #1a1a1a;
+      direction: rtl;
+      text-align: right;
+    }
+    .header {
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .badge {
+      font-size: 10px;
+      background: #4f46e5;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+
+    /* Tabs Layout */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid #e2e8f0;
+      background-color: #f1f5f9;
+    }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      text-align: center;
+      border-bottom: 2.5px solid transparent;
+      transition: all 0.2s;
+      font-family: 'Vazirmatn', sans-serif !important;
+    }
+    .tab-btn:hover {
+      color: #1e293b;
+      background-color: #f8fafc;
+    }
+    .tab-btn.active {
+      color: #4f46e5;
+      border-bottom-color: #4f46e5;
+      background-color: #ffffff;
+    }
+
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    .content {
+      padding: 16px;
+    }
+    .switch-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #cbd5e1;
+      transition: .3s;
+      border-radius: 24px;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+    input:checked + .slider {
+      background-color: #4f46e5;
+    }
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+    input:disabled + .slider {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .group-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .setting-item label {
+      font-size: 13px;
+    }
+    .setting-item input[type="number"], .setting-item select {
+      width: 64px;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+      font-family: 'Vazirmatn', sans-serif;
+    }
+    .setting-item select {
+      width: 142px;
+    }
+    .footer {
+      font-size: 11px;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 16px;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    /* Converter Styles */
+    .converter-container {
+      display: flex;
+      flex-direction: column;
+    }
+    .converter-textarea {
+      width: 100%;
+      height: 80px;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: 'Vazirmatn', sans-serif !important;
+      resize: vertical;
+      margin-bottom: 12px;
+      direction: rtl;
+      text-align: right;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .converter-textarea:focus {
+      border-color: #4f46e5;
+    }
+    .converter-preview {
+      min-height: 90px;
+      max-height: 180px;
+      overflow-y: auto;
+      border: 1px solid #e2e8f0;
+      background-color: #fff;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      direction: rtl;
+      text-align: right;
+      white-space: pre-wrap;
+      font-family: 'Vazirmatn', sans-serif !important;
+      color: #1e293b;
+    }
+    .placeholder-text {
+      color: #94a3b8;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2 id="header-title" data-i18n="title">Rawan - ابزار کمکی وب</h2>
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <select id="ui-language" title="زبان افزونه / لغة الإضافة" style="background: #334155; color: #ffffff; border: 1px solid #475569; border-radius: 6px; font-size: 11px; padding: 3px 6px; font-family: 'Vazirmatn', Tahoma, sans-serif; cursor: pointer;">
+        <option value="persian">فارسی</option>
+        <option value="arabic">العربية</option>
+      </select>
+      <span class="badge" id="status-badge" data-i18n="badge_active">فعال</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="btn-settings" data-i18n="tab_settings">تنظیمات</button>
+    <button class="tab-btn" id="btn-converter" data-i18n="tab_converter">مبدل سریع متن</button>
+  </div>
+
+  <div class="content">
+    <!-- Tab 1: Settings -->
+    <div id="tab-settings" class="tab-content active">
+      <div class="switch-container">
+        <div>
+          <span style="font-weight: 600; font-size: 13px;" data-i18n="enable_site">فعال‌سازی برای این سایت</span>
+          <div id="site-name" style="font-size: 10px; color: #64748b; margin-top: 2px; direction: ltr; text-align: left;">-</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="global-toggle">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="group-title" data-i18n="group_font">تنظیمات ظاهر فونت</div>
+
+      <div class="setting-item">
+        <label data-i18n="line_height">فاصله خطوط (Line-height)</label>
+        <input type="number" id="line-height" step="0.1" min="1" max="2.5" value="1.6">
+      </div>
+
+      <div class="setting-item">
+        <label data-i18n="font">فونت متون (Font)</label>
+        <select id="font-family">
+          <option value="vazirmatn" data-lang="persian">وزیرمتن (Vazirmatn)</option>
+          <option value="estedad" data-lang="persian">استعداد (Estedad)</option>
+          <option value="arad" data-lang="persian">آراد (Arad)</option>
+          <option value="cairo" data-lang="arabic">قاهره (Cairo)</option>
+          <option value="plexArabic" data-lang="arabic">IBM Plex Sans Arabic</option>
+          <option value="tajawal" data-lang="arabic">تجوال (Tajawal)</option>
+        </select>
+      </div>
+
+      <div class="setting-item">
+        <label data-i18n="force_rtl">راست‌چین کردن متون (RTL)</label>
+        <input type="checkbox" id="force-rtl" checked>
+      </div>
+
+      <div class="setting-item">
+        <label data-i18n="smart_detect">تشخیص هوشمند زبان</label>
+        <input type="checkbox" id="smart-detect" checked>
+      </div>
+
+      <div class="setting-item">
+        <label data-i18n="include_inputs">اعمال روی جعبه‌های متن</label>
+        <input type="checkbox" id="include-inputs" checked>
+      </div>
+
+      <div class="setting-item">
+        <label data-i18n="exclude_code">مستثنی کردن کدهای برنامه‌نویسی</label>
+        <input type="checkbox" id="exclude-code" checked>
+      </div>
+
+      <div class="footer" data-i18n="footer_settings">
+        تنظیمات به طور خودکار ذخیره و اعمال می‌شوند.
+      </div>
+    </div>
+
+    <!-- Tab 2: Converter -->
+    <div id="tab-converter" class="tab-content">
+      <div class="converter-container">
+        <div class="group-title" data-i18n="converter_input_title">متن ورودی (Paste کنید یا بنویسید)</div>
+        <textarea id="converter-input" class="converter-textarea" data-i18n-placeholder="converter_placeholder" placeholder="متنی را برای نمایش با فونت انتخابی اینجا بنویسید یا وارد کنید..."></textarea>
+
+        <div class="group-title" data-i18n="converter_preview_title">پیش‌نمایش با فونت انتخابی</div>
+        <div id="converter-preview" class="converter-preview">
+          <span class="placeholder-text" data-i18n="converter_empty">متنی وارد نشده است. در صورت انتخاب متن در صفحه، خودکار اینجا قرار می‌گیرد.</span>
+        </div>
+      </div>
+      <div class="footer" data-i18n="footer_converter">
+        نمایش فوری متن بدون دستکاری قالب اصلی وب‌سایت.
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
