@@ -1,6 +1,8 @@
 <div align="center">
   <img src="docs/images/promo-marquee-1400x560.png" alt="Rawan — Arabic & Persian Web Typography and Smart RTL" width="100%" />
 
+  <br /><br />
+  <img src="icon128.png" alt="Rawan Icon" width="80" height="80" />
   <h1>Rawan</h1>
   <p><strong>Readable Arabic &amp; Persian Web Fonts and Smart RTL — Without Breaking Page Layouts</strong></p>
 
