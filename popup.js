@@ -1,5 +1,6 @@
 /**
- * Rawan popup panel script. Handles per-site toggles, settings sync, and quick text preview.
+ * Rawan popup panel script.
+ * Works across Chrome, Brave, Edge, Firefox Desktop, and Firefox for Android.
  */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -12,6 +13,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const smartDetect = document.getElementById("smart-detect");
   const includeInputs = document.getElementById("include-inputs");
   const excludeCode = document.getElementById("exclude-code");
+  const permBanner = document.getElementById("perm-banner");
+  const btnGrantPerm = document.getElementById("btn-grant-perm");
 
   const FONT_FAMILIES = {
     vazirmatn: "Vazirmatn",
@@ -28,6 +31,8 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Rawan - ابزار کمکی وب",
       badge_active: "فعال",
       badge_inactive: "غیرفعال",
+      perm_notice: "برای اعمال فونت، اجازه دسترسی به سایت‌ها را تأیید کنید.",
+      perm_btn: "تأیید دسترسی",
       tab_settings: "تنظیمات",
       tab_converter: "مبدل سریع متن",
       enable_site: "فعال‌سازی برای این سایت",
@@ -50,6 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
       title: "Rawan - أداة الويب المساعدة",
       badge_active: "مفعّل",
       badge_inactive: "معطّل",
+      perm_notice: "يرجى منح إذن الوصول إلى المواقع لتطبيق الخطوط.",
+      perm_btn: "منح الإذن",
       tab_settings: "الإعدادات",
       tab_converter: "محوّل النص السريع",
       enable_site: "تفعيل في هذا الموقع",
@@ -82,6 +89,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let currentHostname = "";
   let isSupportedSite = false;
+
+  // Check Firefox MV3 host permissions (on Chrome/Brave this is already granted)
+  if (chrome.permissions && chrome.permissions.contains) {
+    chrome.permissions.contains({ origins: ["<all_urls>"] }, (granted) => {
+      if (!granted) {
+        permBanner.classList.add("visible");
+      }
+    });
+  }
+
+  btnGrantPerm.addEventListener("click", () => {
+    if (!chrome.permissions || !chrome.permissions.request) return;
+    chrome.permissions.request({ origins: ["<all_urls>"] }, (granted) => {
+      if (granted) {
+        permBanner.classList.remove("visible");
+      }
+    });
+  });
 
   // Load saved settings and active tab info
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
@@ -120,7 +145,6 @@ document.addEventListener("DOMContentLoaded", () => {
       applyLanguage(uiLanguageInput.value);
     });
 
-    // Read selected text from active tab via content script message
     if (activeTab && activeTab.id && isSupportedSite) {
       chrome.tabs.sendMessage(activeTab.id, { type: "RAWAN_GET_SELECTION" }, (response) => {
         if (chrome.runtime.lastError) return;

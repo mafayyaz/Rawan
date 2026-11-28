@@ -1,7 +1,7 @@
 /**
  * Rawan — Arabic & Persian Font and Smart RTL Content Script
- * Applies the selected font and smart RTL to Arabic/Persian text on user-enabled sites
- * while keeping Flex/Grid layouts and code blocks untouched.
+ * Compatible with Chrome, Brave, Edge, Firefox Desktop, and Firefox for Android.
+ * Bundles all fonts locally (zero external network requests).
  */
 
 let settings = {
@@ -23,32 +23,88 @@ const FONT_FAMILIES = {
   tajawal: "Tajawal"
 };
 
-const FONT_CSS_RULES = `
-@import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/cairo@5.3.0/index.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/400.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/500.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/600.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/700.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/400.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/500.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/700.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/800.css');
-
+function buildLocalFontCss() {
+  const url = (file) => chrome.runtime.getURL(`fonts/${file}`);
+  return `
 @font-face {
-  font-family: 'Estedad';
-  src: url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@8.5/fonts/Estedad%5Bwght%5D.woff2') format('woff2');
+  font-family: 'Vazirmatn';
+  src: url('${url("Vazirmatn.woff2")}') format('woff2');
   font-weight: 100 900;
+  font-style: normal;
   font-display: swap;
 }
-
+@font-face {
+  font-family: 'Estedad';
+  src: url('${url("Estedad.woff2")}') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 @font-face {
   font-family: 'AradVF';
-  src: url('https://cdn.jsdelivr.net/gh/MohamadDarvishi/Arad@2.5.1/Fonts/Main_Fonts/AradVF.woff2') format('woff2');
+  src: url('${url("AradVF.woff2")}') format('woff2');
   font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cairo Variable';
+  src: url('${url("Cairo.woff2")}') format('woff2-variations');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('${url("IBMPlexSansArabic-400.woff2")}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('${url("IBMPlexSansArabic-500.woff2")}') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('${url("IBMPlexSansArabic-600.woff2")}') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  src: url('${url("IBMPlexSansArabic-700.woff2")}') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('${url("Tajawal-400.woff2")}') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('${url("Tajawal-500.woff2")}') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Tajawal';
+  src: url('${url("Tajawal-700.woff2")}') format('woff2');
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 `;
+}
 
 let currentHostname = window.location.hostname;
 let isSiteEnabled = false;
@@ -113,7 +169,7 @@ function ensureFontsInjected() {
   if (document.getElementById("rawan-fonts-style")) return;
   const fontStyle = document.createElement("style");
   fontStyle.id = "rawan-fonts-style";
-  fontStyle.textContent = FONT_CSS_RULES;
+  fontStyle.textContent = buildLocalFontCss();
   (document.head || document.documentElement).appendChild(fontStyle);
 }
 
@@ -156,12 +212,10 @@ function initRTLAndFont() {
     characterData: true
   });
 
-  // Always register listeners once; handleInputEvent checks settings.includeInputs dynamically
   document.addEventListener("input", handleInputEvent, true);
   document.addEventListener("focus", handleInputEvent, true);
 }
 
-// Check if a string contains significant Arabic/Persian text
 function hasPersianArabic(text) {
   if (!text) return false;
   const cleanText = text.replace(/https?:\/\/\S+/g, "");
@@ -174,7 +228,6 @@ function hasPersianArabic(text) {
   return rtlCount / nonSpaceLen >= settings.minPersianCharRatio;
 }
 
-// Flex/grid containers reorder their children when direction flips, so they are never forced RTL
 function isFlexOrGrid(el) {
   const display = getComputedStyle(el).display;
   return display === "flex" || display === "inline-flex" || display === "grid" || display === "inline-grid";

@@ -2,45 +2,105 @@
 <html>
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rawan</title>
   <style>
-    /* Persian fonts (OFL, GitHub via jsDelivr) */
-    @import url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css');
-
-    /* Arabic fonts (served from jsDelivr / Fontsource) */
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/cairo@5.3.0/index.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/400.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/500.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/600.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans-arabic@5.3.0/700.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/400.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/500.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/700.css');
-    @import url('https://cdn.jsdelivr.net/npm/@fontsource/tajawal@5.3.0/800.css');
-
+    /* Locally bundled open-source fonts (zero external network requests) */
     @font-face {
-      font-family: 'Estedad';
-      src: url('https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@8.5/fonts/Estedad%5Bwght%5D.woff2') format('woff2');
+      font-family: 'Vazirmatn';
+      src: url('fonts/Vazirmatn.woff2') format('woff2');
       font-weight: 100 900;
       font-display: swap;
     }
-
+    @font-face {
+      font-family: 'Estedad';
+      src: url('fonts/Estedad.woff2') format('woff2');
+      font-weight: 100 900;
+      font-display: swap;
+    }
     @font-face {
       font-family: 'AradVF';
-      src: url('https://cdn.jsdelivr.net/gh/MohamadDarvishi/Arad@2.5.1/Fonts/Main_Fonts/AradVF.woff2') format('woff2');
+      src: url('fonts/AradVF.woff2') format('woff2');
       font-weight: 100 1000;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Cairo Variable';
+      src: url('fonts/Cairo.woff2') format('woff2-variations');
+      font-weight: 200 1000;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      src: url('fonts/IBMPlexSansArabic-400.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      src: url('fonts/IBMPlexSansArabic-500.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      src: url('fonts/IBMPlexSansArabic-600.woff2') format('woff2');
+      font-weight: 600;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'IBM Plex Sans Arabic';
+      src: url('fonts/IBMPlexSansArabic-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('fonts/Tajawal-400.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('fonts/Tajawal-500.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Tajawal';
+      src: url('fonts/Tajawal-700.woff2') format('woff2');
+      font-weight: 700;
       font-display: swap;
     }
 
     body {
+      min-width: 310px;
       width: 332px;
-      margin: 0;
+      max-width: 100%;
+      margin: 0 auto;
       font-family: 'Vazirmatn', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
       background-color: #fcfcfc;
       color: #1a1a1a;
       direction: rtl;
       text-align: right;
     }
+
+    /* Responsive width on Firefox for Android */
+    @media (hover: none) and (pointer: coarse) {
+      body {
+        width: 100%;
+        max-width: 460px;
+      }
+      .setting-item input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+      }
+      .tab-btn {
+        padding: 12px;
+        font-size: 14px;
+      }
+    }
+
     .header {
       background-color: #1e293b;
       color: #ffffff;
@@ -61,6 +121,33 @@
       padding: 3px 8px;
       border-radius: 12px;
       font-weight: bold;
+    }
+
+    .perm-banner {
+      display: none;
+      background-color: #eef2ff;
+      border-bottom: 1px solid #c7d2fe;
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #1e1b4b;
+    }
+    .perm-banner.visible {
+      display: flex;
+    }
+    .perm-btn {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: 'Vazirmatn', sans-serif;
     }
 
     /* Tabs Layout */
@@ -250,6 +337,12 @@
       </select>
       <span class="badge" id="status-badge" data-i18n="badge_active">فعال</span>
     </div>
+  </div>
+
+  <!-- Shown only when host permission hasn't been granted yet (e.g. Firefox MV3) -->
+  <div class="perm-banner" id="perm-banner">
+    <span data-i18n="perm_notice">برای اعمال فونت، اجازه دسترسی به سایت‌ها را تأیید کنید.</span>
+    <button type="button" class="perm-btn" id="btn-grant-perm" data-i18n="perm_btn">تأیید دسترسی</button>
   </div>
 
   <div class="tabs">

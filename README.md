@@ -9,8 +9,9 @@
   <p>
     <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-4f46e5?style=flat-square" />
     <img alt="Version" src="https://img.shields.io/badge/Version-1.4.0-0ea5e9?style=flat-square" />
+    <img alt="Browsers" src="https://img.shields.io/badge/Chrome%20%7C%20Brave%20%7C%20Firefox%20%2B%20Android-6366f1?style=flat-square" />
     <img alt="License" src="https://img.shields.io/badge/License-MIT-10b981?style=flat-square" />
-    <img alt="Privacy" src="https://img.shields.io/badge/Processing-100%25%20Local-22c55e?style=flat-square" />
+    <img alt="Privacy" src="https://img.shields.io/badge/100%25%20Offline%20%26%20Local-22c55e?style=flat-square" />
   </p>
 </div>
 
@@ -18,7 +19,7 @@
 
 ## Overview
 
-**Rawan** is a lightweight Chrome extension (Manifest V3) that makes Arabic and Persian text comfortable to read across the web—especially on AI chat platforms (`ChatGPT`, `Claude`, `Gemini`, `AI Studio`, `Grok`, `DeepSeek`), documentation, and articles—while preserving page layouts and code blocks.
+**Rawan** is a lightweight, 100% offline cross-browser extension (Manifest V3) for **Chrome, Brave, Edge, Firefox (macOS / Windows / Linux), and Firefox for Android**. It makes Arabic and Persian text comfortable to read across the web—especially on AI chat platforms (`ChatGPT`, `Claude`, `Gemini`, `AI Studio`, `Grok`, `DeepSeek`), documentation, and articles—while preserving page layouts and code blocks.
 
 Unlike extensions that blindly force `direction: rtl` on an entire webpage, Rawan detects Arabic/Persian text blocks smartly, skips `flex` and `grid` layout containers, and keeps `<pre>` / `<code>` blocks strictly in LTR monospace.
 
@@ -53,28 +54,42 @@ Unlike extensions that blindly force `direction: rtl` on an entire webpage, Rawa
 
 ---
 
-## Installation (Chrome / Edge / Brave)
+## Installation
 
-1. Download the latest `Rawan-v1.4.0.zip` from **Releases** (or clone/download this repository) and extract it into a folder.
-2. Open `chrome://extensions` in your browser.
+### Chrome / Brave / Edge / Opera / Arc
+1. Download `Rawan-chrome-brave-v1.4.0.zip` from **Releases** (or clone this repository) and extract it.
+2. Open `chrome://extensions` (or `brave://extensions` in Brave / `edge://extensions` in Edge).
 3. Enable **Developer mode** in the top-right corner.
-4. Click **Load unpacked** and select the extracted folder (the one containing `manifest.json`).
+4. Click **Load unpacked** and select the extracted folder (containing `manifest.json`).
 5. Pin **Rawan** from the toolbar puzzle icon, visit any website, and toggle it on for that domain.
+
+### Firefox (macOS, Windows, Linux & Firefox for Android)
+1. Install directly from **Firefox Add-ons (AMO)** once published (works on both Desktop and Firefox for Android).
+2. Or test locally on Desktop: download `Rawan-firefox-v1.4.0.zip`, open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on...**, and select `manifest.json` inside the extracted zip.
+
+### Build Both Browser Packages from Source
+```bash
+./scripts/build-packages.sh
+```
+This outputs `Rawan-chrome-brave-v1.4.0.zip` and `Rawan-firefox-v1.4.0.zip` in the parent directory.
 
 ---
 
 ## Repository Structure
 
 ```text
-├── manifest.json       # Chrome Extension Manifest V3 configuration
-├── content.js          # Smart Arabic/Persian detector, lazy font loader, MutationObserver
-├── content.css         # Base stylesheet
-├── popup.html / .js    # Bilingual popup panel (Settings + Quick Text Previewer)
-├── icon16/48/128.png   # Extension icons
-├── docs/images/        # Store promotional art and screenshots
-├── PRIVACY.md          # Privacy policy
-├── LICENSE             # MIT License
-└── src/                # Optional interactive React web builder & playground
+├── manifest.json         # Chromium Manifest V3 (Chrome, Brave, Edge, Arc)
+├── manifest.firefox.json # Firefox MV3 (Desktop + Firefox for Android)
+├── content.js            # Smart Arabic/Persian detector, local font loader, MutationObserver
+├── content.css           # Base stylesheet
+├── popup.html / .js      # Responsive bilingual popup (Settings + Quick Text Previewer)
+├── fonts/                # Locally bundled .woff2 fonts (100% offline, zero CDN requests)
+├── icon16/48/128.png     # Extension icons
+├── scripts/              # Cross-browser ZIP packaging script
+├── docs/images/          # Store promotional art, social preview, and screenshots
+├── PRIVACY.md            # Privacy policy
+├── LICENSE               # MIT License
+└── src/                  # Optional interactive React web builder & playground
 ```
 
 *(Optional web builder)* To run the interactive customization web app locally:
