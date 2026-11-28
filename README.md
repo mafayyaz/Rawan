@@ -114,23 +114,23 @@ npm run dev
 <details>
 <summary><strong>العربية — نبذة سريعة وطريقة التثبيت</strong></summary>
 
-**روان (Rawan)** إضافة خفيفة لمتصفح كروم لتحسين قراءة النصوص العربية والفارسية في المواقع ومنصات الذكاء الاصطناعي باستخدام ٦ خطوط مجانية مفتوحة المصدر (`Cairo`، `IBM Plex Sans Arabic`، `Tajawal`، `Vazirmatn`، `Estedad`، `Arad`) مع محاذاة ذكية لليمين (RTL) دون تغيير تصميم الصفحات أو الأكواد البرمجية.
+**روان (Rawan)** إضافة خفيفة تعمل بدون إنترنت لمتصفحات **Chrome وBrave وEdge وFirefox (سطح المكتب وAndroid)** لتحسين قراءة النصوص العربية والفارسية في المواقع ومنصات الذكاء الاصطناعي باستخدام ٦ خطوط مجانية مدمجة (`Cairo`، `IBM Plex Sans Arabic`، `Tajawal`، `Vazirmatn`، `Estedad`، `Arad`) مع محاذاة ذكية لليمين (RTL) دون تغيير تصميم الصفحات أو الأكواد البرمجية.
 
 **طريقة التثبيت:**
-1. حمّل الملف المضغوط من قسم **Releases** وفك الضغط عنه.
-2. افتح `chrome://extensions` في كروم وفعّل **Developer mode**.
-3. اضغط **Load unpacked** واختر المجلد المستخرج.
+1. حمّل `Rawan-chrome-brave-v1.4.0.zip` (لـ Chrome/Brave/Edge) أو `Rawan-firefox-v1.4.0.zip` (لـ Firefox) من قسم **Releases**.
+2. في Chrome/Brave: افتح `chrome://extensions` وفعّل **Developer mode** ثم اختر **Load unpacked** للمجلد المستخرج.
+3. في Firefox: افتح `about:debugging#/runtime/this-firefox` واختر **Load Temporary Add-on** (أو ثبّتها من متجر AMO بعد النشر).
 
 </details>
 
 <details>
 <summary><strong>فارسی — معرفی کوتاه و راهنمای نصب</strong></summary>
 
-**روان (Rawan)** یک افزونه سبک کروم برای خوانایی بهتر متون عربی و فارسی در وب‌سایت‌ها و پلتفرم‌های هوش مصنوعی است که ۶ فونت آزاد (`Vazirmatn`، `Estedad`، `Arad`، `Cairo`، `IBM Plex Sans Arabic`، `Tajawal`) و راست‌چین هوشمند (RTL) را بدون به‌هم‌ریختن چیدمان سایت‌ها و بلوک‌های کد اعمال می‌کند.
+**روان (Rawan)** یک افزونه سبک و کاملاً آفلاین برای مرورگرهای **Chrome، Brave، Edge و Firefox (دسکتاپ و اندروید)** است که ۶ فونت آزاد (`Vazirmatn`، `Estedad`، `Arad`، `Cairo`، `IBM Plex Sans Arabic`، `Tajawal`) و راست‌چین هوشمند (RTL) را بدون به‌هم‌ریختن چیدمان سایت‌ها و کدهای برنامه‌نویسی اعمال می‌کند.
 
 **نحوه نصب:**
-1. فایل فشرده را از بخش **Releases** دانلود و استخراج (Extract) کنید.
-2. در کروم به آدرس `chrome://extensions` بروید و گزینه **Developer mode** را روشن کنید.
-3. روی **Load unpacked** کلیک کرده و پوشه اکسترکت‌شده را انتخاب کنید.
+1. فایل `Rawan-chrome-brave-v1.4.0.zip` (برای کروم/بریو/اج) یا `Rawan-firefox-v1.4.0.zip` (برای فایرفاکس) را از بخش **Releases** دانلود کنید.
+2. در کروم/بریو: به `chrome://extensions` بروید، **Developer mode** را روشن کنید و پوشه اکسترکت‌شده را با **Load unpacked** انتخاب کنید.
+3. در فایرفاکس: به `about:debugging#/runtime/this-firefox` بروید و با **Load Temporary Add-on** فایل `manifest.json` را انتخاب کنید.
 
 </details>
